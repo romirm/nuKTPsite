@@ -1,6 +1,9 @@
 import React from "react";
 import { ref, get, child } from "../../../localPortal/database";
 import Swal from "sweetalert2";
+import "../portal.css";
+import "../portal-world.css";
+import "../../../styles/terminal-theme.css";
 
 class GoogleRedirect extends React.Component<{firebase:any,provider:any,database:any},{}> {
   willRefresh:boolean;

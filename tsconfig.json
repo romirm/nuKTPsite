@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES5",
+    "target": "ES2020",
     "lib": [
       "dom",
       "DOM.Iterable",
@@ -9,32 +9,34 @@
     "jsx": "react-jsx",
     "module": "ESNext",
     "rootDir": "./src",
-    "moduleResolution": "node",
-    "baseUrl": "./src",
+    "moduleResolution": "bundler",
+    "types": ["vite/client", "vitest/globals"],
     "paths": {
+      "@/*": [
+        "./src/*"
+      ],
       "@auth/*": [
-        "Components/Portal/Auth/*"
+        "./src/Components/Portal/Auth/*"
       ],
       "@images/*": [
-        "Assets/Images/*"
+        "./src/Assets/Images/*"
       ],
       "@vectors/*": [
-        "Assets/Vectors/*"
+        "./src/Assets/Vectors/*"
       ],
       "@tabs/*": [
-        "Components/Portal/Tabs/*"
+        "./src/Components/Portal/Tabs/*"
       ],
       "@portal/*": [
-        "Components/Portal/*"
+        "./src/Components/Portal/*"
       ],
       "@landing/*": [
-        "Components/Landing/*"
+        "./src/Components/Landing/*"
+      ],
+      "*": [
+        "./src/*"
       ]
     },
-    "typeRoots": [
-      "node_modules/@types",
-      "src/Types"
-    ],
     "resolveJsonModule": true,
     "allowJs": true,
     "checkJs": false,
@@ -62,7 +64,6 @@
     "noPropertyAccessFromIndexSignature": true,
     "allowUnusedLabels": false,
     "allowUnreachableCode": false,
-    "ignoreDeprecations": "6.0",
     "skipLibCheck": true
   },
   "include": [
@@ -73,6 +74,7 @@
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
     "src/**/*.test.js",
-    "src/**/*.test.jsx"
+    "src/**/*.test.jsx",
+    "src/localPortal/snapshotMiddleware.mts"
   ]
 }

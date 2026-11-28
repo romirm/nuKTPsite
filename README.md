@@ -16,7 +16,7 @@ needed. The demo uses port 3001 so it can run beside a regular dev server on por
 ### Develop and preview portal changes
 
 Keep `npm run start:portal` running while you edit the portal components in
-`src/Components/Portal/` or styles in `src/index.css`. Saving a file recompiles
+`src/Components/Portal/` or styles in `src/styles/index.css`. Saving a file recompiles
 the app and refreshes the browser automatically; no build or deployment is needed
 between edits. The sample-data preview uses the same portal components as the
 deployed site, including the directory, calendar, admin panel, and other tabs.

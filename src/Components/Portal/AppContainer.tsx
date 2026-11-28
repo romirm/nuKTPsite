@@ -20,6 +20,7 @@ import Swal from "sweetalert2";
 import { ActiveProfileContext } from "@portal/Framework/ActiveProfileContext";
 import "./portal.css";
 import "./portal-world.css";
+import "../../styles/terminal-theme.css";
 import {
   Bars3Icon,
   CogIcon,

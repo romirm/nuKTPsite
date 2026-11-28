@@ -1,17 +1,17 @@
 import { createRoot } from "react-dom/client";
-import { act } from "react-dom/test-utils";
+import { act } from "react";
 import LivePortalGate from "./LivePortalGate";
 import { get } from "./database";
 
-jest.mock("./database", () => ({ get: jest.fn(), ref: jest.fn() }));
+vi.mock("./database", () => ({ get: vi.fn(), ref: vi.fn() }));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 async function mountGate(profile: any) {
-  (get as jest.Mock).mockResolvedValue({ val: () => profile });
+  (get as any).mockResolvedValue({ val: () => profile });
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
-  const unsubscribe = jest.fn();
+  const unsubscribe = vi.fn();
   const firebase = { auth: () => ({ onAuthStateChanged: (callback: any) => {
     void callback({ uid: "existing-member" });
     return unsubscribe;

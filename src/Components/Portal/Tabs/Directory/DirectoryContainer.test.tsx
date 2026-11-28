@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { act } from 'react-dom/test-utils';
+import { act } from 'react';
 import DirectoryContainer from './DirectoryContainer';
 import { ActiveProfileContext } from '../../Framework/ActiveProfileContext';
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -10,7 +10,7 @@ const profiles = {
   b: { name: 'Alum Beta', role: 'Alumni', graduation_year: '2023', major: 'Economics', workplace: 'Beta Studio', linkedin: 'https://www.linkedin.com/in/beta-user/', instagram: 'https://www.instagram.com/beta-ig/', personal_email: 'beta@personal.test' },
 };
 let container, root;
-beforeEach(() => { HTMLElement.prototype.scrollTo = jest.fn(); container = document.createElement('div'); document.body.appendChild(container); root = createRoot(container); });
+beforeEach(() => { HTMLElement.prototype.scrollTo = vi.fn(); container = document.createElement('div'); document.body.appendChild(container); root = createRoot(container); });
 afterEach(() => { act(() => root.unmount()); container.remove(); });
 function Harness({ population, initialProfileUid, directory = profiles }) {
   const [activeProfile, setActiveProfile] = useState('me');

@@ -36,7 +36,7 @@ const timeline = [
 
 export default function RushEvents2() {
   const naturalSpring = {
-    type: "spring",
+    type: "spring" as const,
     stiffness: 150,
     damping: 20,
     mass: 0.8,

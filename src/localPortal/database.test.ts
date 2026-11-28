@@ -3,7 +3,7 @@ import { demoDatabase, demoFirebase } from "./runtime";
 import { deleteApp, initializeApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
 
-jest.mock("./config", () => ({ isLocalPortalDemo: true }));
+vi.mock("./config", () => ({ isLocalPortalDemo: true, isReadOnlyLivePortal: false }));
 
 test("a real Firebase database can open its root and child references", async () => {
   const url = "https://ktp-test-default-rtdb.firebaseio.com/";
@@ -29,7 +29,7 @@ test("sample auth and profiles use the same account", async () => {
 
 test("nested edits notify subscribers and persist only in demo session storage", async () => {
   const root = ref(demoDatabase, "test-preview");
-  const listener = jest.fn();
+  const listener = vi.fn();
   const unsubscribe = onValue(root, listener);
   await set(root, { keep: true });
   await update(root, { "nested/value": 42 });

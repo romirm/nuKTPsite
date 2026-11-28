@@ -25,13 +25,13 @@ export default function MemberMapHub({ fullPubDir, database, uid }: { fullPubDir
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [message, setMessage] = useState("");
   const [pinHover, setPinHover] = useState<{ ids: string[]; anchor: SVGGElement } | null>(null);
-  const hoverDismiss = useRef<number>();
+  const hoverDismiss = useRef<number | undefined>(undefined);
   const [cityQuery, setCityQuery] = useState("");
   const [cityResults, setCityResults] = useState<CityResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [searchMessage, setSearchMessage] = useState("");
   const cityRequest = useRef<AbortController | null>(null);
-  const cityDebounce = useRef<number>();
+  const cityDebounce = useRef<number | undefined>(undefined);
   const cityQueryEdited = useRef(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number; rotation: [number, number]; moved: boolean; pointerId: number } | null>(null);

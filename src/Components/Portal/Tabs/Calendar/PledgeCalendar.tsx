@@ -3,7 +3,7 @@ import React from "react";
 import request from "axios";
 import { CalendarDaysIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
-import { Tab } from "@headlessui/react";
+import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { Calendar as BigCalendar, momentLocalizer, Views } from "react-big-calendar";
 import moment from "moment";
@@ -736,14 +736,14 @@ class PledgeCalendar extends React.Component<any, any> {
 
           </div>
 
-          <Tab.Group defaultIndex={2}>
-            <Tab.List className="sr-only">
+          <TabGroup defaultIndex={2}>
+            <TabList className="sr-only">
               <Tab>Upcoming Events</Tab>
               <Tab>Calendar View</Tab>
               <Tab>Linked Google Calendar</Tab>
-            </Tab.List>
-            <Tab.Panels>
-              <Tab.Panel>
+            </TabList>
+            <TabPanels>
+              <TabPanel>
                 {this.state.notionCols.length > 0 ? (
                   <div className="w-full">
                     <div className="bg-white rounded-lg shadow-sm border border-gray-200">
@@ -836,8 +836,8 @@ class PledgeCalendar extends React.Component<any, any> {
                     <p className="mt-2 text-gray-600">Loading events...</p>
                   </div>
                 )}
-              </Tab.Panel>
-              <Tab.Panel className="h-[72vh] relative">
+              </TabPanel>
+              <TabPanel className="h-[72vh] relative">
                 <style>{`
                   .rbc-event.rbc-selected {
                     background-color: inherit !important;
@@ -927,9 +927,9 @@ class PledgeCalendar extends React.Component<any, any> {
                     </div>
                   </div>
                 )}
-              </Tab.Panel>
+              </TabPanel>
 
-              <Tab.Panel>
+              <TabPanel>
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -1054,9 +1054,9 @@ class PledgeCalendar extends React.Component<any, any> {
                     </div>
                   )}
                 </div>
-              </Tab.Panel>
-            </Tab.Panels>
-          </Tab.Group>
+              </TabPanel>
+            </TabPanels>
+          </TabGroup>
         </div>
       </>
     );

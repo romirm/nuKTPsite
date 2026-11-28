@@ -92,12 +92,12 @@ export default function Hero(props: { maintenance: boolean }) {
             ))}
           </div>
           <a className="studio-portal" href={portalHref}>
-            Member Portal <span aria-hidden="true">↗</span>
+            Member Portal
           </a>
         </nav>
       </header>
       <div className="ascii-opening">
-        <iframe title="Kappa Theta Pi winter rush countdown" src={`${process.env["PUBLIC_URL"]}/ascii-preview/index.html?scene=space`} />
+        <iframe title="Kappa Theta Pi winter rush countdown" src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ascii-preview/index.html?scene=space`} />
       </div>
     </section>
   );

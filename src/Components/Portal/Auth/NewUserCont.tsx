@@ -1,5 +1,8 @@
 import React from "react";
 import NewUser from './NewUser';
+import "../portal.css";
+import "../portal-world.css";
+import "../../../styles/terminal-theme.css";
 
 type NewUserContProps = {
   firebase: any;

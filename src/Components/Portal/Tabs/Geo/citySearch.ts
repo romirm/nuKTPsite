@@ -104,7 +104,7 @@ export async function searchCities(query: string, signal: AbortSignal): Promise<
   if (query.trim().length < 2) return [];
   if (signal.aborted) throw new DOMException("Search cancelled", "AbortError");
   // Load the project asset once. Shared loading is independent of individual cancelled searches.
-  if (!catalogue) catalogue = fetch(`${process.env["PUBLIC_URL"] || ""}/data/worldcities.csv`, { credentials: "same-origin" })
+  if (!catalogue) catalogue = fetch(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/data/worldcities.csv`, { credentials: "same-origin" })
     .then(async response => { if (!response.ok) throw new Error("City CSV could not be loaded"); return parseCityCsv(await response.text()); })
     .catch(error => { catalogue = null; throw error; });
   const cities = await catalogue;

@@ -1,23 +1,23 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { act } from "react-dom/test-utils";
+import { act } from "react";
 import Swal from "sweetalert2";
 import NewUser from "./NewUser";
 import { loadAcademicCatalogues, parseAcademicCsv } from './academicCatalogue';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-jest.mock('./academicCatalogue', () => ({ ...jest.requireActual('./academicCatalogue'), loadAcademicCatalogues: jest.fn() }));
+vi.mock('./academicCatalogue', async () => ({ ...(await vi.importActual<typeof import('./academicCatalogue')>('./academicCatalogue')), loadAcademicCatalogues: vi.fn() }));
 const catalogues = { majors: parseAcademicCsv(readFileSync(resolve('public/data/majors.csv'), 'utf8')), minors: parseAcademicCsv(readFileSync(resolve('public/data/minors.csv'), 'utf8')) };
 import { get, update } from "../../../localPortal/database";
 import { uploadBytes, getDownloadURL } from "../../../localPortal/storage";
 
-jest.mock("sweetalert2", () => ({ fire: jest.fn() }));
-jest.mock("../../../localPortal/database", () => ({
+vi.mock("sweetalert2", () => ({ default: { fire: vi.fn() }, fire: vi.fn() }));
+vi.mock("../../../localPortal/database", () => ({
   ref: (_database: any, path: any) => ({ path }), child: (_reference: any, path: any) => ({ path }),
-  get: jest.fn(), update: jest.fn(),
+  get: vi.fn(), update: vi.fn(),
 }));
-jest.mock("../../../localPortal/storage", () => ({
-  ref: (_storage: any, path: any) => ({ path }), uploadBytes: jest.fn(), getDownloadURL: jest.fn(),
+vi.mock("../../../localPortal/storage", () => ({
+  ref: (_storage: any, path: any) => ({ path }), uploadBytes: vi.fn(), getDownloadURL: vi.fn(),
 }));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -34,7 +34,7 @@ let root: ReturnType<typeof createRoot> | null = null;
 let editor: any = null;
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
    (loadAcademicCatalogues as any).mockResolvedValue(catalogues);
   (Swal.fire as any).mockImplementation(() => new Promise(() => {}));
   (update as any).mockResolvedValue(undefined);
@@ -55,7 +55,7 @@ async function mountEditor(profile, props = {}) {
   const component = React.createRef();
   const firebase = { auth: () => ({ onAuthStateChanged: (callback) => {
     callback({ uid: "test-member" });
-    return jest.fn();
+    return vi.fn();
   } }) };
   await act(async () => root.render(<NewUser ref={component} firebase={firebase} database={{}} storage={{}} newuser={false} {...props} />));
   editor = component.current;

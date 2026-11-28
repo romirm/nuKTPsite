@@ -1,6 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { act } from "react-dom/test-utils";
+import { act } from "react";
 import ProfileCover from "./ProfileCover";
 
 test('an assigned banner stays the same when the member changes majors', () => {

@@ -1,15 +1,12 @@
 import PixelWorld from "./PixelWorld";
 
-const allLogos: Record<string, string> = (() => {
-  const context = (require as any).context("@/Assets/Vectors", false, /\.svg$/);
-  const map: Record<string, string> = {};
-  context.keys().forEach((key: string) => {
-    const fileName = key.replace("./", "").replace(".svg", "");
-    const mod = context(key);
-    map[fileName] = typeof mod === "string" ? mod : mod.default;
-  });
-  return map;
-})();
+const logoModules = import.meta.glob("@/Assets/Vectors/*.{svg,png}", { eager: true, import: "default" }) as Record<string, string>;
+const allLogos: Record<string, string> = Object.fromEntries(
+  Object.entries(logoModules).map(([filePath, url]) => [
+    filePath.split("/").pop()!.replace(/\.(svg|png)$/i, "").toLowerCase(),
+    url,
+  ])
+);
 
 const groups = [
   {

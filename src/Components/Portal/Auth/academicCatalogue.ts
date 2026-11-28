@@ -19,7 +19,7 @@ export function parseAcademicCsv(text: string): AcademicProgram[] {
 let pending: Promise<AcademicCatalogues> | undefined;
 export function loadAcademicCatalogues(): Promise<AcademicCatalogues> {
   if (!pending) pending = Promise.all(['majors', 'minors'].map(async kind => {
-    const response = await fetch(`${process.env['PUBLIC_URL'] || ''}/data/${kind}.csv`);
+    const response = await fetch(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/data/${kind}.csv`);
     if (!response.ok) throw new Error("Could not load academic options");
     const programs = parseAcademicCsv(await response.text());
     if (!programs.length || programs.some(p => kind === 'majors' ? !/major/i.test(p.option) : p.option !== 'Minor')) throw new Error("Invalid academic options");

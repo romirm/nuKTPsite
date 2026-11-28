@@ -9,7 +9,7 @@ import {
 import { ref, set, get, child, update, remove } from "../../../../localPortal/database";
 import { resolveMemberRole } from "../../../../localPortal/memberRoles.mjs";
 import Swal from "sweetalert2";
-import { Tab } from "@headlessui/react";
+import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@headlessui/react";
 
 const validateEmail = (email: string) => {
   return String(email)
@@ -88,11 +88,11 @@ interface AdminPanelState {
 }
 
 class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanelState> {
-  emailButton:RefObject<HTMLInputElement>;
-  typeOfMember:RefObject<HTMLSelectElement>;
-  eventNameInput:RefObject<HTMLInputElement>;
-  eventDateInput:RefObject<HTMLInputElement>;
-  eventDescInput:RefObject<HTMLTextAreaElement>;
+  emailButton:RefObject<HTMLInputElement | null>;
+  typeOfMember:RefObject<HTMLSelectElement | null>;
+  eventNameInput:RefObject<HTMLInputElement | null>;
+  eventDateInput:RefObject<HTMLInputElement | null>;
+  eventDescInput:RefObject<HTMLTextAreaElement | null>;
   constructor(props:{firebase:any,database:any}) {
     super(props);
     this.state = {
@@ -787,9 +787,9 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
 
     return (
       <div className="h-full flex flex-col">
-        <Tab.Group selectedIndex={this.state.selectedTab} onChange={(index) => this.setState({ selectedTab: index })}>
+        <TabGroup selectedIndex={this.state.selectedTab} onChange={(index) => this.setState({ selectedTab: index })}>
           <div className="px-4 pt-4">
-            <Tab.List className="flex space-x-1 rounded-lg bg-blue-50 border border-blue-100 p-1">
+            <TabList className="flex space-x-1 rounded-lg bg-blue-50 border border-blue-100 p-1">
               {tabNames.map((tabName) => (
                 <Tab
                   key={tabName}
@@ -804,13 +804,13 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
                   {tabName}
                 </Tab>
               ))}
-            </Tab.List>
+            </TabList>
           </div>
 
           <div className="flex-1 overflow-y-auto px-4 py-4">
-            <Tab.Panels>
+            <TabPanels>
 
-              <Tab.Panel>
+              <TabPanel>
                 <div className="mt-6 px-4 w-full">
           <div className="flex items-center mb-4">
             <UserPlusIcon className="h-6 w-6 text-blue-600 mr-2" />
@@ -874,9 +874,9 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
             </div>
           </div>
         </div>
-              </Tab.Panel>
+              </TabPanel>
 
-              <Tab.Panel>
+              <TabPanel>
                 <div className="mt-6 px-4 w-full">
           <div className="flex items-center mb-4">
             <UserGroupIcon className="h-6 w-6 text-blue-600 mr-2" />
@@ -1047,9 +1047,9 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
             </div>
           </div>
         </div>
-              </Tab.Panel>
+              </TabPanel>
 
-              <Tab.Panel>
+              <TabPanel>
                 <div className="mt-6 px-4 w-full">
           <div className="flex items-center mb-4">
             <AcademicCapIcon className="h-6 w-6 text-blue-600 mr-2" />
@@ -1134,9 +1134,9 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
             </div>
           </div>
         </div>
-              </Tab.Panel>
+              </TabPanel>
 
-              <Tab.Panel>
+              <TabPanel>
                 <div className="mt-6 px-4 w-full">
                   <div className="flex items-center mb-4">
                     <CheckBadgeIcon className="h-6 w-6 text-blue-600 mr-2" />
@@ -1304,9 +1304,9 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
                     </div>
                   </div>
                 </div>
-              </Tab.Panel>
+              </TabPanel>
 
-              <Tab.Panel>
+              <TabPanel>
                 <div className="mt-6 px-4 w-full">
                   <div className="flex items-center mb-4">
                     <h2 className="text-xl font-bold text-gray-900">Maps</h2>
@@ -1338,9 +1338,9 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
                     </div>
                   </div>
                 </div>
-              </Tab.Panel>
+              </TabPanel>
 
-              <Tab.Panel>
+              <TabPanel>
                 <div className="mt-4 px-4 w-full">
           <div className="bg-gradient-to-r from-blue-50 to-transparent border border-blue-100 shadow sm:rounded-lg">
             <div className="px-4 py-5 sm:p-6">
@@ -1364,10 +1364,10 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
             </div>
           </div>
         </div>
-              </Tab.Panel>
-            </Tab.Panels>
+              </TabPanel>
+            </TabPanels>
           </div>
-        </Tab.Group>
+        </TabGroup>
       </div>
     );
   }

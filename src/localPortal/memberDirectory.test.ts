@@ -1,11 +1,11 @@
 import { subscribeMemberDirectory } from './memberDirectory';
 import { onValue } from './database';
-jest.mock('./database', () => ({ ref: (_: unknown, path: string) => path, onValue: jest.fn() }));
+vi.mock('./database', () => ({ ref: (_: unknown, path: string) => path, onValue: vi.fn() }));
 
 test('role changes immediately republish the directory and subscriptions are cleaned up', () => {
-  const callbacks: Record<string, (snapshot: any) => void> = {}, stops: jest.Mock[] = [];
-  (onValue as jest.Mock).mockImplementation((path, callback) => { callbacks[path] = callback; const stop = jest.fn(); stops.push(stop); return stop; });
-  const next = jest.fn(), error = jest.fn();
+  const callbacks: Record<string, (snapshot: any) => void> = {}, stops: ReturnType<typeof vi.fn>[] = [];
+  (onValue as any).mockImplementation((path: string, callback: (snapshot: any) => void) => { callbacks[path] = callback; const stop = vi.fn(); stops.push(stop); return stop; });
+  const next = vi.fn(), error = vi.fn();
   const stop = subscribeMemberDirectory({}, next, error);
   callbacks['public_users']({ val: () => ({ me: { name: 'Member', role: 'Member' } }) });
   expect(next).toHaveBeenLastCalledWith({ me: { name: 'Member', role: 'Member' } });

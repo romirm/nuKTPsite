@@ -19,7 +19,7 @@ const faqs: { question: string; answer: string }[] = [
   },
 ];
 
-function FAQElement(faq: { question: string; answer: string }): JSX.Element {
+function FAQElement(faq: { question: string; answer: string }) {
   return (
     <div key={faq.question}>
       <dt className="text-lg font-medium leading-6 text-white">
@@ -46,7 +46,7 @@ function FAQs() {
               info@ktpnu.com
             </a>
           </p>
-          <div className="mt-6 border-t border-indigo-300 border-opacity-25 pt-10">
+          <div className="mt-6 border-t border-indigo-300/25 pt-10">
             <dl className="space-y-10 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-12 md:space-y-0">
               {faqs.map((faq) => FAQElement(faq))}
             </dl>

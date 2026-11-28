@@ -15,6 +15,7 @@ import "./arcade.css";
 import "./campus.css";
 import "./immersive.css";
 import "./ascii-world.css";
+import "@/styles/terminal-theme.css";
 
 export default function LandingPage({ maintenance }: { maintenance: boolean }) {
   const paused = !!useReducedMotion();

@@ -6,7 +6,7 @@ import {
   MagnifyingGlassIcon,
   ChevronRightIcon,
 } from "@heroicons/react/20/solid";
-import { Menu, Transition } from "@headlessui/react";
+import { Menu, MenuButton, MenuItem, MenuItems, Transition } from "@headlessui/react";
 
 function classNames(...classes: string[]) {
   return classes.filter(Boolean).join(" ");
@@ -164,12 +164,12 @@ function Directory(props: any) {
           </div>
           <Menu as="div" className="relative inline-block text-left">
             <div>
-              <Menu.Button aria-label={alumni ? "Filter alumni" : "Filter members"} className="portal-directory-filter inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50">
+              <MenuButton aria-label={alumni ? "Filter alumni" : "Filter members"} className="portal-directory-filter inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50">
                 <FunnelIcon
                   className="h-5 w-5 text-gray-400"
                   aria-hidden="true"
                 />
-              </Menu.Button>
+              </MenuButton>
             </div>
 
             <Transition
@@ -181,20 +181,20 @@ function Directory(props: any) {
               leaveFrom="transform opacity-100 scale-100"
               leaveTo="transform opacity-0 scale-95"
             >
-              <Menu.Items className="z-[500] absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+              <MenuItems className="z-[500] absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                 <div className="py-1">
                   {(alumni ? ["Everyone", ...Array.from(new Set(Object.values(props.directory).flatMap((group: any) => Object.values(group).map(graduationYear)).filter(Boolean))).sort().reverse()] : ["Everyone", "Member", "Pledge"]).map((filter: any) => (
-                    <Menu.Item key={filter}>{({ active }) => <button type="button" onClick={() => funnelChange(filter)} className={classNames(active ? "bg-gray-100 text-gray-900" : "text-gray-700", "block w-full text-left px-4 py-2 text-sm")}>
+                    <MenuItem key={filter}>{({ focus }) => <button type="button" onClick={() => funnelChange(filter)} className={classNames(focus ? "bg-gray-100 text-gray-900" : "text-gray-700", "block w-full text-left px-4 py-2 text-sm")}>
                       {filter === "Everyone" ? "Everyone" : alumni ? `Class of ${filter}` : filter === "Pledge" ? "Pledges" : "Members"}
-                    </button>}</Menu.Item>
+                    </button>}</MenuItem>
                   ))}
                 </div>
-              </Menu.Items>
+              </MenuItems>
             </Transition>
           </Menu>
           <button
             type="submit"
-            className="hidden inline-flex justify-center rounded-md border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            className="hidden justify-center rounded-md border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
           >
             <FunnelIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
             <span className="sr-only">Search</span>

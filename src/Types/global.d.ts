@@ -1,4 +1,4 @@
-declare type NavigationType = {
+declare type PortalNavigationType = {
   [key: string]: {
     name: string;
     icon: any;
@@ -10,7 +10,7 @@ declare type NavigationType = {
 
 declare type SideBarArgsType = {
   Logo: string;
-  Navigation: NavigationType;
+  Navigation: PortalNavigationType;
   CurrTab: string,
   ImageUrl: string;
   CurrentUserName: string;

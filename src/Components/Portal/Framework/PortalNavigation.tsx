@@ -31,7 +31,6 @@ export function PortalProfileLink({ args, onClose }: { args: SideBarArgsType; on
     }}>
       <img src={args.ImageUrl} alt="" />
       <span><strong>{args.CurrentUserName}</strong><span>View profile</span></span>
-      <span className="portal-profile-arrow" aria-hidden="true">↗</span>
     </button>
   );
 }

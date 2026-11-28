@@ -61,7 +61,7 @@ function Greeting() {
 
   // Defined the spring physics for a "natural" weighted feel
   const naturalSpring = {
-    type: "spring",
+    type: "spring" as const,
     stiffness: 150,
     damping: 20,
     mass: 0.8,

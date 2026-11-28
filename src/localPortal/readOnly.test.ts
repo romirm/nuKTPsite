@@ -4,24 +4,24 @@ import { get, onValue, push, ref, remove, set, update } from "./database";
 import { getDownloadURL, uploadBytes } from "./storage";
 import { createReadOnlyFirebase } from "./readOnly";
 
-jest.mock("./config", () => ({ isReadOnlyLivePortal: true, isLocalPortalDemo: false }));
-jest.mock("firebase/database", () => ({
-  ref: jest.fn(() => ({ live: true })), child: jest.fn(), get: jest.fn(async () => "live snapshot"),
-  onValue: jest.fn(() => () => {}), set: jest.fn(), update: jest.fn(), remove: jest.fn(), push: jest.fn(),
+vi.mock("./config", () => ({ isReadOnlyLivePortal: true, isLocalPortalDemo: false }));
+vi.mock("firebase/database", () => ({
+  ref: vi.fn(() => ({ live: true })), child: vi.fn(), get: vi.fn(async () => "live snapshot"),
+  onValue: vi.fn(() => () => {}), set: vi.fn(), update: vi.fn(), remove: vi.fn(), push: vi.fn(),
 }));
-jest.mock("firebase/storage", () => ({ uploadBytes: jest.fn(), getDownloadURL: jest.fn(async () => "live file URL") }));
+vi.mock("firebase/storage", () => ({ uploadBytes: vi.fn(), getDownloadURL: vi.fn(async () => "live file URL") }));
 
 beforeEach(() => {
-  (firebaseDatabase.ref as jest.Mock).mockReturnValue({ live: true });
-  (firebaseDatabase.get as jest.Mock).mockResolvedValue("live snapshot");
-  (firebaseDatabase.onValue as jest.Mock).mockReturnValue(() => {});
-  (firebaseStorage.getDownloadURL as jest.Mock).mockResolvedValue("live file URL");
+  (firebaseDatabase.ref as any).mockReturnValue({ live: true });
+  (firebaseDatabase.get as any).mockResolvedValue("live snapshot");
+  (firebaseDatabase.onValue as any).mockReturnValue(() => {});
+  (firebaseStorage.getDownloadURL as any).mockResolvedValue("live file URL");
 });
 
 test("live database reads and subscriptions pass through", async () => {
   const reference = ref({}, "public_users");
   expect(await get(reference)).toBe("live snapshot");
-  const listener = jest.fn();
+  const listener = vi.fn();
   expect(typeof onValue(reference, listener)).toBe("function");
   expect(firebaseDatabase.get).toHaveBeenCalledWith(reference);
   expect(firebaseDatabase.onValue).toHaveBeenCalledWith(reference, listener);
@@ -46,7 +46,7 @@ test("storage reads work but uploads never reach Firebase", async () => {
 
 test("authentication is forwarded while all callable functions are blocked", async () => {
   const auth = { currentUser: { uid: "existing-member" } };
-  const firebase = { auth: jest.fn(() => auth), functions: jest.fn() };
+  const firebase = { auth: vi.fn(() => auth), functions: vi.fn() };
   const readOnlyFirebase = createReadOnlyFirebase(firebase);
   expect(readOnlyFirebase.auth()).toBe(auth);
   await expect(readOnlyFirebase.functions().httpsCallable()()).rejects.toThrow("disabled");

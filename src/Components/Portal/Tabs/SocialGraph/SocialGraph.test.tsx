@@ -1,6 +1,5 @@
-import React from "react";
+import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import { act, Simulate } from "react-dom/test-utils";
 import SocialGraph from "./SocialGraph";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -22,8 +21,8 @@ test("opens centered on the authenticated member with only 12 strongest connecti
   expect(container.querySelectorAll(".social-node")).toHaveLength(13);
   expect(container.querySelectorAll(".social-edge")).toHaveLength(12);
   expect(container.querySelector(".social-status").textContent).toContain("12 of 16");
-  const selector = container.querySelector('[aria-label="Connections in circle"]');
-  act(() => { selector.value = "0"; Simulate.change(selector); });
+  const selector = container.querySelector('[aria-label="Connections in circle"]') as HTMLSelectElement;
+  act(() => { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(selector, "0"); selector.dispatchEvent(new Event("change", { bubbles: true })); });
   expect(container.querySelectorAll(".social-node")).toHaveLength(17);
   click(button("Whole chapter"));
   expect(container.querySelectorAll(".social-node")).toHaveLength(18);
@@ -43,7 +42,7 @@ test("member list includes the full filtered directory and selecting a member re
 });
 
 test("opening a connection outside the top twelve adds it to the circle and exposes evidence and correct profile ID", () => {
-  const open = jest.fn();
+  const open = vi.fn();
   act(() => root.render(<SocialGraph fullPubDir={directory} uid="me" onOpenProfile={open} />));
   const last = Array.from(container.querySelectorAll(".social-connection")).pop();
   click(last);
@@ -65,8 +64,8 @@ test("disabling every connection category preserves the center and explains the 
 
 test("search finds a member without trapping their circle in a one-member filter", () => {
   act(() => root.render(<SocialGraph fullPubDir={directory} uid="me" onOpenProfile={() => {}} />));
-  const search = container.querySelector('input[type="search"]');
-  act(() => { search.value = "Peer 15"; Simulate.change(search); });
+  const search = container.querySelector('input[type="search"]') as HTMLInputElement;
+  act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(search, "Peer 15"); search.dispatchEvent(new Event("input", { bubbles: true })); search.dispatchEvent(new Event("change", { bubbles: true })); });
   expect(container.querySelectorAll(".social-node")).toHaveLength(1);
   click(container.querySelector(".social-node"));
   expect(search.value).toBe("");

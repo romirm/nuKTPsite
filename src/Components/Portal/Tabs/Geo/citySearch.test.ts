@@ -39,7 +39,7 @@ test("the supplied catalogue supports real-city typos and returns the exact CSV 
   expect(fuzzySearchCities(catalogue, "Paris Texas")[0].region).toBe("Texas");
 });
 test("search loads only the project CSV once and cancellation never yields stale results", async () => {
-  const fetchMock = jest.fn().mockResolvedValue({ ok: true, text: async () => fixture });
+  const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => fixture });
   const originalFetch = global.fetch; global.fetch = fetchMock;
   try {
     const controller = new AbortController();

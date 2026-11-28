@@ -160,6 +160,11 @@ code {
 html {
   scroll-behavior: smooth;
 }
+html:not(.is-pinch-zoomed),
+html:not(.is-pinch-zoomed) body,
+html:not(.is-pinch-zoomed) .ktp-portal {
+  overscroll-behavior: none;
+}
 
 table {
   border-collapse: collapse;
