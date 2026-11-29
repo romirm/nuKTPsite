@@ -720,22 +720,6 @@ class PledgeCalendar extends React.Component<any, any> {
             </div>
           </div>
 
-          <div className="mb-6 flex justify-end">
-              <a
-                href={this.state.googleCalendarPublicUrl || this.DEFAULT_GCAL_PUBLIC_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold shadow-md hover:bg-blue-700 transition-colors duration-200"
-              >
-                <span>Add to Google Calendar</span>
-                <ArrowTopRightOnSquareIcon
-                  className="h-4 w-4"
-                  aria-hidden="true"
-                />
-              </a>
-
-          </div>
-
           <TabGroup defaultIndex={2}>
             <TabList className="sr-only">
               <Tab>Upcoming Events</Tab>
@@ -945,7 +929,7 @@ class PledgeCalendar extends React.Component<any, any> {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
                     >
-                      <span>Open in Google Calendar</span>
+                      <span>Add to Google Calendar</span>
                       <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </div>
@@ -1036,7 +1020,7 @@ class PledgeCalendar extends React.Component<any, any> {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
                             >
-                              <span>Open in Google Calendar</span>
+                              <span>Add to Google Calendar</span>
                               <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
                             </a>
                           </div>

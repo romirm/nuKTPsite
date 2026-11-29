@@ -91,6 +91,7 @@
 .ktp-portal.ktp-portal .globe-controls .globe-my-pin { box-shadow: none; }
 .ktp-portal.ktp-portal .social-explorer-bar { background: #211235; }
 .ktp-portal.ktp-portal .portal-tab-region[data-portal-tab=Calendar] .portal-page-heading { padding: 22px 24px; margin-bottom: 18px; border: 1px solid #a18aba70; border-radius: 4px; background: radial-gradient(ellipse at 70% 10%, #3b2458, #1a1028 82%); }
+.ktp-portal.ktp-portal .portal-tab-region[data-portal-tab=Calendar] :is(.bg-white.rounded-lg, .bg-white.rounded-xl, .bg-white.rounded-2xl, .bg-white.rounded-3xl)::before { content: none; }
 .ktp-portal.ktp-portal .portal-tab-region[data-portal-tab=Calendar] .rbc-toolbar-custom { padding: 12px; border: 1px solid var(--terminal-line); border-radius: var(--terminal-radius); background: #251735; }
 .ktp-portal.ktp-portal .portal-tab-region[data-portal-tab=Calendar] .rbc-toolbar-label { color: #f6f1fc; font-size: 16px; font-weight: 600; }
 .ktp-portal.ktp-portal .portal-tab-region[data-portal-tab=Calendar] :is(.rbc-toolbar-btn-nav, .rbc-toolbar-btn-view) { border-radius: var(--terminal-radius); background: #352052; color: #e8dff1; border-color: var(--terminal-line); box-shadow: none; }
