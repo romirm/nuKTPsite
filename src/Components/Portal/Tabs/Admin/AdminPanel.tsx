@@ -763,7 +763,7 @@ class AdminPanel extends React.Component<{firebase:any,database:any}, AdminPanel
   }
 
   render() {
-    const execRoles = ["President", "VP of Technology", "VP of Programming", "VP of Recruitment", "VP of External Affairs", "VP of Internal Experience", "VP of Marketing", "VP of Finance", "VP of DEI", "VP of Pledge Experience"];
+    const execRoles = ["President", "VP of Technology", "VP of Programming", "VP of Recruitment", "VP of External Affairs", "VP of Internal Experience", "VP of Member Experience", "VP of Marketing", "VP of Finance", "VP of DEI", "VP of Pledge Experience"];
 
     const normalizedSearchTerm = this.state.searchTerm.toLowerCase();
     const filteredUsers = this.state.users.filter(user => {
