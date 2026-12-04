@@ -52,7 +52,7 @@ export default function ReachOut() {
               </ul>
               <div className="mt-10 flex">
                 <a
-                  href="mailto:recruitment@ktpnu.com"
+                  href="mailto:ktpnorthwestern@gmail.com"
                   className="text-sm font-semibold leading-6 text-gray-200"
                 >
                   Connect with us <span aria-hidden="true">&rarr;</span>

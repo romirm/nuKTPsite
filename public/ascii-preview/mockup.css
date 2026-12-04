@@ -1,54 +1,55 @@
 @font-face { font-family: "KTP Terminal"; src: url("./jetbrains-mono-variable.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
 @font-face { font-family: "KTP Heading"; src: url("./bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "KTP Pixel"; src: url("./pixelify.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "KTP Body"; src: url("./space-grotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "KTP Space Mono"; src: url("./space-mono.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-:root { color-scheme: dark; font-family: "KTP Terminal", "Courier New", monospace; background: #100a1b; color: #f4eaff; }
+:root { color-scheme: dark; font-family: "KTP Heading", sans-serif; background: #100a1b; color: #f4eaff; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.scene { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 96px 24px 20px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #3b2458 0%, #20122f 40%, #100a1b 78%); }
+.scene { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 90px 24px 32px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #3b2458 0%, #20122f 40%, #100a1b 78%); }
 html[data-style="cross"] .scene { background: radial-gradient(ellipse at 50% 35%, #502565 0%, #241330 42%, #100a1b 82%); }
 html[data-style="dots"] .scene { background: radial-gradient(ellipse at 50% 35%, #293361 0%, #1b1934 42%, #0c0d1b 82%); }
 html[data-style="blocks"] .scene { background: radial-gradient(ellipse at 50% 35%, #4a285f 0%, #22132f 42%, #100a1b 82%); }
 .ascii-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: none; }
 .composition { position: relative; z-index: 1; width: min(100%, 1200px); display: flex; flex-direction: column; align-items: center; }
 .screen-reader-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.chapter-label { width:100%; margin:0; text-align:center; color:#bfa0e5; font-size:clamp(11px, 1.1vw, 14px); font-weight:600; letter-spacing:.18em; }
-.art-field { width:min(100%, calc((100svh - 390px) * 2.1)); }
-.art-field canvas { display: block; width: 100%; height: auto; transform: scale(1.4); filter: drop-shadow(0 0 9px #cfa7ff55); }
-.countdown { width: min(100%, 720px); margin-top: -38px; text-align: center; }
-.countdown h2 { margin: 0; color: #e9d9ff; font-size: clamp(26px, 3.5vw, 44px); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; text-transform: none; }
-.countdown-numbers { display: flex; justify-content: center; align-items: baseline; width: min(100%, 620px); margin-inline: auto; gap: clamp(4px, 1vw, 12px); padding: 18px 0 16px; }
-.countdown-numbers div { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.countdown-numbers strong { font-size: clamp(36px, 5vw, 68px); line-height: 1; font-weight: 500; color: #f5eeff; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.countdown-numbers div span { color: #b09bc6; font-size: 11px; letter-spacing: .09em; }
-.colon { font-size: 32px; color: #9477b9; }
-.countdown time { color: #aa94bf; font-size: 10px; letter-spacing: .11em; }
-.opening-actions { display:flex; justify-content:center; align-self:center; flex-wrap:wrap; gap:12px clamp(32px, 5vw, 64px); margin-top:12px; font-size:12px; }
-.opening-actions a { display:flex; align-items:center; justify-content:center; gap:8px; width:180px; min-height:42px; color:#e2d0f5; text-decoration:none; padding:10px 14px; border:1px solid #a483c877; transition:background .2s, border-color .2s; }
-.opening-actions a:hover { color:#fff; border-color:#d8baf9; background:#65409566; }
-.opening-actions a:focus-visible { outline:2px solid #d8baf9; outline-offset:3px; }
-.chapter-label, .countdown-numbers div span, .countdown time, .opening-actions { font-family: "KTP Heading", sans-serif; font-weight: 500; }
-.chapter-label, .countdown-numbers div span, .countdown time, .opening-actions { font-size: 12px; }
-.countdown h2 { font-family: "KTP Heading", sans-serif; font-weight: 700; }
-.countdown-numbers strong, .colon { font-family: "KTP Heading", sans-serif; }
-@media (max-width: 600px) {
-  /* Header is in normal flow on mobile, so center in the remaining viewport
-     with even padding (no extra top offset for a fixed bar). */
-  html, body { height: 100%; }
-  .scene {
-    min-height: 100%;
-    height: 100%;
-    place-items: center;
-    align-content: center;
-    padding: 20px 12px;
-  }
-  .art-field canvas { transform: scale(1.05); }
-  .countdown { margin-top: -15px; }
-  .countdown-numbers { padding: 16px 0 18px; gap: 2px; }
-  .countdown-numbers strong { font-size: clamp(22px, 7vw, 40px); }
-  .countdown-numbers div span { font-size: clamp(8px, 2.4vw, 11px); letter-spacing: 0; }
-  .colon { font-size: 16px; }
-  .opening-actions { width:100%; margin-top:10px; gap:12px 16px; }
-  .opening-actions a { width:min(180px, calc((100% - 16px) / 2)); padding-inline:6px; }
+.chapter-label {
+  display:flex; align-items:center; gap:clamp(9px,1vw,14px); margin:0;
+  color:#cbb3e0; font-size:clamp(13px,1.25vw,17px); font-weight:500;
+}
+.chapter-label strong { color:#efe2fc; font-size:clamp(21px,2.1vw,30px); line-height:1.1; letter-spacing:-.035em; font-weight:650; }
+.chapter-star { color:#c6a3e5; font:500 15px/1 "KTP Terminal",monospace; transform:translateY(.15em); }
+.art-field { width:min(100%, 1180px, 137svh); margin:clamp(12px,2svh,24px) 0 clamp(18px,3.6svh,44px); }
+.art-field canvas { display:block; width:100%; height:auto; }
+.countdown { width:min(100%,510px); text-align:center; }
+.countdown h2 { margin:0 0 .72em; font:700 clamp(19px,3vw,34px)/1.12 "KTP Heading",sans-serif; letter-spacing:-.035em; color:#f4ebff; }
+.countdown-numbers {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center;
+  padding:clamp(12px,1.9svh,20px) 0; border-block:1px solid #77598c80;
+  background:linear-gradient(90deg, transparent, #3320404a, transparent);
+}
+.countdown-numbers div { display:grid; gap:6px; }
+.countdown-numbers div + div { border-left:1px solid #765a872f; }
+.countdown-numbers strong { color:#f7f1ff; font-size:clamp(25px,4.3vw,45px); font-weight:600; line-height:1; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.countdown-numbers div:last-child strong { color:#b59acb; }
+.countdown-numbers span { color:#c3accf; font-size:clamp(11px,1.2vw,13px); letter-spacing:.005em; text-transform:capitalize; }
+.opening-actions {
+  display:flex; justify-content:center; align-items:baseline;
+  gap:clamp(16px, 3vw, 28px); margin-top:8px;
+}
+.opening-actions a {
+  display:inline-flex; align-items:baseline; gap:.32em;
+  padding:12px 3px; min-height:44px;
+  color:#cfbddc; font-size:15px; line-height:20px; font-weight:500;
+  text-decoration:none; text-underline-offset:.27em; text-decoration-thickness:1px;
+}
+.opening-actions a:first-child { color:#f0e5fa; font-weight:650; }
+.opening-actions a:first-child .action-label { text-decoration:underline; text-decoration-color:#a88fba; text-underline-offset:inherit; }
+.opening-actions a:is(:hover,:focus-visible) { color:white; }
+.opening-actions a:is(:hover,:focus-visible) .action-label { text-decoration:underline; text-underline-offset:inherit; }
+.opening-actions a:focus-visible { outline:2px solid #b695e3; outline-offset:2px; }
+@media (max-width:600px) {
+  .scene { padding:32px 16px; }
+  .art-field { margin:24px 0 32px; width:calc(100% + 12px); }
+}
+@media (min-width:601px) and (max-height:700px) {
+  .scene { padding:76px 20px 16px; }
+  .art-field { width:min(100%, 116svh); margin:8px 0 12px; }
 }

@@ -38,7 +38,7 @@ const navigation: { name: string; href: string; icon: any }[] = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/kappa-theta-pi-kappa-chapter-9ab97525b/",
+    href: "https://www.linkedin.com/company/ktp-northwestern",
     icon: (props: any) => (
       <svg
         fill="currentColor"
@@ -47,7 +47,7 @@ const navigation: { name: string; href: string; icon: any }[] = [
         className="w-5 mt-[1.5px]"
         onClick={() => {
           window.location.href =
-            "https://www.linkedin.com/in/kappa-theta-pi-kappa-chapter-9ab97525b/";
+            "https://www.linkedin.com/company/ktp-northwestern";
         }}
       >
         <path

@@ -83,7 +83,7 @@ class SignUp extends React.Component<AuthProps, Record<string, never>> {
           Swal.fire({
             title: "Invalid email",
             icon: "error",
-            text: "We have not added your account to our system (you are not a ktp member, pledge, or alumni). If you believe this is an error, please contact support@ktpnu.com",
+            text: "We have not added your account to our system (you are not a ktp member, pledge, or alumni). If you believe this is an error, please contact ktpnorthwesterntech@gmail.com",
           }).then(() => {
             window.location.reload();
           });
@@ -122,7 +122,7 @@ class SignUp extends React.Component<AuthProps, Record<string, never>> {
           Swal.fire({
             title: "Invalid email",
             icon: "error",
-            text: "We have not added your account to our system (you are not a ktp member, pledge, or alumni). If you believe this is an error, please contact support@ktpnu.com",
+            text: "We have not added your account to our system (you are not a ktp member, pledge, or alumni). If you believe this is an error, please contact ktpnorthwesterntech@gmail.com",
           }).then(() => {
             window.location.reload();
           });
@@ -176,7 +176,7 @@ class SignUp extends React.Component<AuthProps, Record<string, never>> {
                                 Swal.fire({
                                   title: "Invalid email",
                                   icon: "error",
-                                  text: "We have not added your account to our system (you are not a ktp member, pledge, or alumni). If you believe this is an error, please contact support@ktpnu.com",
+                                  text: "We have not added your account to our system (you are not a ktp member, pledge, or alumni). If you believe this is an error, please contact ktpnorthwesterntech@gmail.com",
                                 }).then(() => {
                                   window.location.reload();
                                 });

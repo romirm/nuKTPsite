@@ -26,7 +26,8 @@ const LivePortalGate = lazy(() => import("./localPortal/LivePortalGate"));
 import firebase from "firebase/compat/app";
 import "firebase/compat/auth";
 import "firebase/compat/functions";
-import { getDatabase, connectDatabaseEmulator } from "firebase/database";import { getStorage, connectStorageEmulator } from "firebase/storage";
+import { getDatabase, connectDatabaseEmulator } from "firebase/database";
+import { getStorage, connectStorageEmulator } from "firebase/storage";
 import { isLocalPortalDemo, isReadOnlyLivePortal } from "./localPortal/config";
 import { demoFirebase, demoDatabase, demoStorage, loadLocalMemberSnapshot } from "./localPortal/runtime";
 import { createReadOnlyFirebase } from "./localPortal/readOnly";
@@ -61,7 +62,7 @@ if (isLocalPortalDemo) {
   firebase.auth().useEmulator("http://localhost:9099");
   if (!sessionStorage.getItem("givenWarning")) {
     alert(
-      "Initializing in emulator mode. If you aren't a developer, contact support@ktpnu.com immediately."
+      "Initializing in emulator mode. If you aren't a developer, contact ktpnorthwesterntech@gmail.com immediately."
     );
     sessionStorage.setItem("givenWarning", "true");
   }

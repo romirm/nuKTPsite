@@ -46,7 +46,7 @@ class GoogleRedirect extends React.Component<{firebase:any,provider:any,database
               Swal.fire({
                 icon: "error",
                 title: "Account not in system",
-                text: "We could not find your user profile. If this seems wrong, contact support@ktpnu.com.",
+                text: "We could not find your user profile. If this seems wrong, contact ktpnorthwesterntech@gmail.com.",
               }).then(() => {
                 window.location.href = "/signup";
               });
@@ -72,7 +72,7 @@ class GoogleRedirect extends React.Component<{firebase:any,provider:any,database
               Swal.fire({
                 icon: "error",
                 title: "Account not in system",
-                text: "Access to the KTP Brother portal is given to pledges, brothers, and alumni. Your account was not found in the system, if you belive this is an error, contact support@ktpnu.com.",
+                text: "Access to the KTP Brother portal is given to pledges, brothers, and alumni. Your account was not found in the system, if you belive this is an error, contact ktpnorthwesterntech@gmail.com.",
               }).then(() => {
                 window.location.href = "/";
               });
@@ -84,7 +84,7 @@ class GoogleRedirect extends React.Component<{firebase:any,provider:any,database
               Swal.fire({
                 icon: "error",
                 title: "Account not in system",
-                text: "Access to the KTP Brother portal is given to pledges, brothers, and alumni. Your account was not found in the system, if you belive this is an error, contact support@ktpnu.com.",
+                text: "Access to the KTP Brother portal is given to pledges, brothers, and alumni. Your account was not found in the system, if you belive this is an error, contact ktpnorthwesterntech@gmail.com.",
               }).then(() => {
                 window.location.href = "/";
               });

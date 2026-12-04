@@ -42,8 +42,8 @@ function FAQs() {
           </h2>
           <p className="pt-1 leading-6 text-indigo-200">
             For further information, email us at{" "}
-            <a href="mailto:info@ktpnu.com" className="font-semibold">
-              info@ktpnu.com
+            <a href="mailto:ktpnorthwestern@gmail.com" className="font-semibold">
+              ktpnorthwestern@gmail.com
             </a>
           </p>
           <div className="mt-6 border-t border-indigo-300/25 pt-10">

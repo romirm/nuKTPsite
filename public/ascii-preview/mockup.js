@@ -24,9 +24,22 @@ const sampleContext = sample.getContext("2d", { willReadFrequently: true });
 const logo = new Image();
 let logoPixels = null;
 let hiddenNames = [];
+const depth = new Uint8Array(sample.width * sample.height);
+const logoLayer = document.createElement("canvas");
+const logoLayerContext = logoLayer.getContext("2d");
+let renderedLogoTick = -1;
 logo.onload = () => {
   sampleContext.drawImage(logo, 0, 0, sample.width, sample.height);
   logoPixels = sampleContext.getImageData(0, 0, sample.width, sample.height).data;
+  // Distance to the silhouette edge in ASCII cells, computed once.
+  const stride = sample.width;
+  for (let i = 0; i < depth.length; i++) {
+    if (logoPixels[i * 4 + 3] < 128) continue;
+    depth[i] = 1 + Math.min(i % stride ? depth[i - 1] : 0, depth[i - stride] || 0);
+  }
+  for (let i = depth.length - 1; i >= 0; i--) {
+    depth[i] = Math.min(depth[i], 1 + (i % stride === stride - 1 ? 0 : depth[i + 1]), 1 + (depth[i + stride] || 0));
+  }
   const findRun = (word, start, end) => {
     let best = { score: -1, x: start, y: 0 };
     for (let y = 2; y < sample.height - 2; y++) {
@@ -39,11 +52,23 @@ logo.onload = () => {
     return { ...best, word };
   };
   hiddenNames = [findRun("ROMIR", 0, Math.floor(sample.width * .32)), findRun("MOHAN", Math.floor(sample.width * .70), sample.width)];
+  renderedLogoTick = -1;
   if (motionPreference.matches) draw(5);
 };
 logo.src = "./ktp-logo.png";
 
-// A quiet field of stars surrounds the selected animated scene.
+// Stable positions keep the field still while each cell pulses independently.
+let skyCells = [];
+function makeSkyCells(count) {
+  const random = n => {
+    const value = Math.sin(n * 127.1 + 57.7) * 43758.5453;
+    return value - Math.floor(value);
+  };
+  return Array.from({ length: count }, (_, i) => ({
+    x: random(5*i), y: random(5*i+1), phase: random(5*i+2),
+    period: 2.2 + 4 * random(5*i+3), seed: Math.floor(random(5*i+4) * 128),
+  }));
+}
 function drawSky(t) {
   const bounds = skyCanvas.getBoundingClientRect();
   const width = Math.max(1, Math.round(bounds.width));
@@ -57,17 +82,24 @@ function drawSky(t) {
   skyContext.clearRect(0, 0, width, height);
   skyContext.font = '12px "KTP Terminal", monospace';
   skyContext.textBaseline = "middle";
-  const glyphs = style === "cross" ? "+×✕.*" : ".·+*✦:01";
-  const count = Math.max(100, Math.round(width * height / 3800));
-  const random = (n) => { const value = Math.sin(n * 127.1 + 57.7) * 43758.5453; return value - Math.floor(value); };
-  for (let i = 0; i < count; i++) {
-    const x = random(i * 3 + 1) * width;
-    const y = random(i * 3 + 2) * height;
-    const glyph = glyphs[Math.floor(random(i * 3 + 3) * glyphs.length)];
-    const brightness = .08 + .18 * (0.5 + 0.5 * Math.sin(t * .6 + i));
-    skyContext.fillStyle = `rgba(197, 159, 238, ${brightness})`;
-    skyContext.fillText(glyph, x, y);
+  const count = Math.min(460, Math.max(115, Math.round(width * height / 2650)));
+  if (skyCells.length !== count) skyCells = makeSkyCells(count);
+  const stars = style === "cross" ? "+×✕.*" : "·+.*✦";
+  skyContext.fillStyle = "#d1b3f6";
+  for (const cell of skyCells) {
+    const cycle = t / cell.period + cell.phase;
+    const phase = cycle % 1;
+    if (phase > .76) continue;
+    const pulse = Math.sin(Math.PI * phase / .76) ** 2;
+    const bit = cell.seed % 3 === 0;
+    const nearText = cell.x > .13 && cell.x < .87 && cell.y > .31 && cell.y < .9;
+    const peak = nearText ? .14 : bit ? .55 : .70;
+    skyContext.globalAlpha = peak * pulse;
+    // A bit flips between appearances, while the cell is fully dark.
+    const glyph = bit ? String((cell.seed + Math.floor(cycle)) % 2) : stars[cell.seed % stars.length];
+    skyContext.fillText(glyph, cell.x * width, cell.y * height);
   }
+  skyContext.globalAlpha = 1;
 
   // Space scene: sparse drifting field only (no shooting-star clumps).
   if (spaceScene) return;
@@ -115,29 +147,46 @@ function drawSky(t) {
 
 function draw(t) {
   drawSky(t);
-  const frame = drawConstellation(t);
-  const text = frame.text.split("\n");
-  const colors = frame.color.split("\n");
-  const cw = canvas.width / meta.cols;
-  const ch = canvas.height / meta.rows;
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.textBaseline = "middle";
-  context.font = '15px "KTP Terminal", monospace';
-  context.globalAlpha = 0.35;
-  text.forEach((line, y) => [...line].forEach((char, x) => {
-    // Keep the drifting star field from the template, but leave out the
-    // constellation's connecting strokes so nothing crosses the logo.
-    if (![".", "·", "+"].includes(char) || !["3", "4", "7"].includes(colors[y][x])) return;
-    context.fillStyle = meta.palette[colors[y][x]] || "#9670ce";
-    context.fillText(char, x * cw, (y + .5) * ch);
-  }));
+  if (!spaceScene) {
+    const frame = drawConstellation(t);
+    const text = frame.text.split("\n");
+    const colors = frame.color.split("\n");
+    const cw = canvas.width / meta.cols;
+    const ch = canvas.height / meta.rows;
+    context.textBaseline = "middle";
+    context.font = '15px "KTP Terminal", monospace';
+    context.globalAlpha = 0.35;
+    text.forEach((line, y) => [...line].forEach((char, x) => {
+      // Keep the drifting star field from the template, but leave out the
+      // constellation's connecting strokes so nothing crosses the logo.
+      if (![".", "·", "+"].includes(char) || !["3", "4", "7"].includes(colors[y][x])) return;
+      context.fillStyle = meta.palette[colors[y][x]] || "#9670ce";
+      context.fillText(char, x * cw, (y + .5) * ch);
+    }));
+  }
   if (!logoPixels) return;
+  const tick = motionPreference.matches ? 0 : Math.floor(t * 4);
+  if (renderedLogoTick !== tick || logoLayer.width !== canvas.width || logoLayer.height !== canvas.height) {
+    renderLogo(tick);
+  }
+  context.globalAlpha = 1;
+  context.drawImage(logoLayer, 0, 0);
+}
+
+function renderLogo(tick) {
+  if (logoLayer.width !== canvas.width || logoLayer.height !== canvas.height) {
+    logoLayer.width = canvas.width;
+    logoLayer.height = canvas.height;
+  }
+  logoLayerContext.clearRect(0, 0, logoLayer.width, logoLayer.height);
+  logoLayerContext.textBaseline = "middle";
+  renderedLogoTick = tick;
   // The existing KTP logo is sampled into a dense brightness-to-glyph grid.
   const ramp = style === "cross" ? " .:++×✕╋" : style === "dots" ? " .·∙•●" : style === "blocks" ? " .░▒▓█" : " .,:;i1tfLCG08@";
-  const cellWidth = canvas.width / 200;
-  const cellHeight = canvas.height / 84;
-  context.font = '6.5px "KTP Terminal", monospace';
-  const tick = motionPreference.matches ? 0 : Math.floor(t * 4);
+  const cellWidth = logoLayer.width / 188;
+  const cellHeight = logoLayer.height / 43;
+  logoLayerContext.font = '6.5px "KTP Terminal", monospace';
   for (let y = 0; y < sample.height; y++) {
     for (let x = 0; x < sample.width; x++) {
       const index = (y * sample.width + x) * 4;
@@ -146,20 +195,21 @@ function draw(t) {
       const luminosity = (logoPixels[index] * .21 + logoPixels[index + 1] * .72 + logoPixels[index + 2] * .07) / 255;
       const strength = Math.min(.99, alpha * (.62 + luminosity * .35));
       const variation = (x * 13 + y * 7) % 3 - 1;
-      const solidCharacters = "@#%&$*+=?<>ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const distance = depth[y * sample.width + x];
+      const characters = distance < 2 ? ".:+" : distance < 4 ? "+x*018" : "#@%&8B";
       const name = hiddenNames.find((entry) => y === entry.y && x >= entry.x && x < entry.x + entry.word.length);
       const seed = x * 17 + y * 29 + (x * y) % 13;
-      const changing = (x * 11 + y * 7) % 3 === 0 ? Math.floor((tick + (x * 3 + y * 7) % 9) / 3) : 0;
-      const character = name ? name.word[x - name.x] : style === "classic" && alpha > .7
-        ? solidCharacters[(seed + changing * 11) % solidCharacters.length]
+      const changing = distance >= 3 && (x * 11 + y * 7) % 7 === 0 ? Math.floor((tick + (x * 3 + y * 7) % 9) / 3) : 0;
+      const character = name ? name.word[x - name.x] : style === "classic"
+        ? characters[(seed + changing * 11) % characters.length]
         : ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(strength * (ramp.length - 1)) + variation))];
-      const highlight = (x * 7 + y * 11) % 11 < 2;
-      context.fillStyle = style === "cross" ? "#d6b0f5" : style === "dots" ? "#a7bbff" : style === "blocks" ? "#d0a4ff" : highlight ? "#e2ccff" : "#c8a4f5";
-      context.globalAlpha = .75 + alpha * .25;
-      context.fillText(character, (x + 8) * cellWidth, (y + 8) * cellHeight);
+      const highlight = distance >= 3 && seed % 9 < 2;
+      logoLayerContext.fillStyle = style === "cross" ? "#d6b0f5" : style === "dots" ? "#a7bbff" : style === "blocks" ? "#d0a4ff" : highlight ? "#f2ddff" : distance < 2 ? "#b395d0" : "#d6b2f4";
+      logoLayerContext.globalAlpha = .75 + alpha * .25;
+      logoLayerContext.fillText(character, (x + 3) * cellWidth, (y - 6) * cellHeight);
     }
   }
-  context.globalAlpha = 1;
+  logoLayerContext.globalAlpha = 1;
 }
 
 let animationFrame = 0;
@@ -176,6 +226,10 @@ function updateMotion() {
   else animationFrame = window.requestAnimationFrame(animate);
 }
 motionPreference.addEventListener("change", updateMotion);
+document.fonts?.load('6.5px "KTP Terminal"').then(() => {
+  renderedLogoTick = -1;
+  if (motionPreference.matches && sceneVisible && !document.hidden) draw(5);
+}, () => {});
 window.addEventListener("resize", updateMotion);
 document.addEventListener("visibilitychange", () => {
   updateMotion();
