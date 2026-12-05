@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import PixelWorld from "./PixelWorld";
 import ArcadeSky from "./ArcadeSky";
 // @ts-ignore
-import NnamdiPic from "@images/Exec/nnamdi2026.jpeg";
+import NnamdiPic from "@images/Exec/nnamdi_greeting.jpeg";
 
 interface AnimatedNumberProps {
   value: string;

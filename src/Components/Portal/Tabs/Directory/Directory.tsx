@@ -51,13 +51,15 @@ function Directory(props: any) {
   function profMatchesShowType(elem: any): boolean {
     if (alumni) return showType === "Everyone" || graduationYear(elem) === showType;
     const role = toDisplayString(elem?.role);
+    const isExecRole = /^(VP of|President|Vice President|Co-President|Treasurer|Secretary)/i.test(role);
     if (showType === "Everyone") {
       return true;
+    } else if (showType === "Exec Board") {
+      return isExecRole;
     } else {
       return (
         role.length > 0 &&
-        (role === showType ||
-          (showType === "Member" && /^(VP of|President|Vice President|Co-President|Treasurer|Secretary)/i.test(role)))
+        (role === showType || (showType === "Member" && isExecRole))
       );
     }
   }
@@ -183,9 +185,9 @@ function Directory(props: any) {
             >
               <MenuItems className="z-[500] absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                 <div className="py-1">
-                  {(alumni ? ["Everyone", ...Array.from(new Set(Object.values(props.directory).flatMap((group: any) => Object.values(group).map(graduationYear)).filter(Boolean))).sort().reverse()] : ["Everyone", "Member", "Pledge"]).map((filter: any) => (
+                  {(alumni ? ["Everyone", ...Array.from(new Set(Object.values(props.directory).flatMap((group: any) => Object.values(group).map(graduationYear)).filter(Boolean))).sort().reverse()] : ["Everyone", "Exec Board", "Member", "Pledge"]).map((filter: any) => (
                     <MenuItem key={filter}>{({ focus }) => <button type="button" onClick={() => funnelChange(filter)} className={classNames(focus ? "bg-gray-100 text-gray-900" : "text-gray-700", "block w-full text-left px-4 py-2 text-sm")}>
-                      {filter === "Everyone" ? "Everyone" : alumni ? `Class of ${filter}` : filter === "Pledge" ? "Pledges" : "Members"}
+                      {filter === "Everyone" ? "Everyone" : alumni ? `Class of ${filter}` : filter === "Pledge" ? "Pledges" : filter === "Member" ? "Members" : filter}
                     </button>}</MenuItem>
                   ))}
                 </div>

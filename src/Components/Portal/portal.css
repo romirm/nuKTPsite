@@ -170,6 +170,7 @@ body:has(.ktp-portal) {
 .portal-directory-list [aria-label=Directory] > div > .sticky { border: 0; border-bottom: 1px solid #a18aba25; background: #2c1b43; padding: 7px 22px; }
 .portal-directory-list [aria-label=Directory] h3 { color: #cab0f3; font-size: 11px; font-weight: 750; }
 .ktp-portal .portal-directory-list .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: #a18aba22; }
+.ktp-portal .portal-directory-list [aria-label=Directory] > div + div { border-top: 1px solid #a18aba22; }
 .portal-directory-member { width: 100%; padding: 14px 18px; border-left: 2px solid transparent; background: transparent; text-align: left; }
 .portal-directory-member:hover { background: #65409538; }
 .portal-directory-member[aria-pressed=true] { background: #4e2a8470; border-left-color: #bc96ef; box-shadow: none; }

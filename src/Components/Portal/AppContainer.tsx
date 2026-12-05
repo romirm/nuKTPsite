@@ -342,7 +342,7 @@ export default function AppContainer(props: { firebase: any, database: any, stor
             <span>{user.name}</span><img src={user.imageUrl} alt="" />
           </button>
         </header>
-        <div key={currTab} className="portal-tab-region" data-portal-tab={currTab}>{renderCurrentTab()}</div>
+        <div className="portal-tab-region" data-portal-tab={currTab}>{renderCurrentTab()}</div>
       </div>
     </div>
   );

@@ -1,31 +1,44 @@
 import { motion } from "framer-motion";
 import ArcadeSky from "./ArcadeSky";
 import PixelWorld from "./PixelWorld";
+import AaravPic from "@images/Exec/aarav2026.jpg";
+import AndrewPic from "@images/Exec/andrew2026.jpg";
 import AnjanaPic from "@images/Exec/anjana2026.jpeg";
-import ChloePic from "@images/Exec/chloe2026.jpeg";
-import KatiaPic from "@images/Exec/katia2026.jpeg";
-import MoPic from "@images/Exec/mo2026.jpeg";
-import OliviaPic from "@images/Exec/olivia2026.jpeg";
-import RachelPic from "@images/Exec/rachel2026.jpeg";
-import RohanPic from "@images/Exec/rohan2026.jpeg";
-import RomirPic from "@images/Exec/romir2026.jpeg";
-import ShervinPic from "@images/Exec/shervin2026.jpeg";
+import DanahPic from "@images/Exec/danah2026.png";
+import FelixPic from "@images/Exec/felix2026.jpg";
+import JuliaPic from "@images/Exec/julia2026.jpeg";
+import MarcoPic from "@images/Exec/marco2026.jpg";
+import MaxPic from "@images/Exec/max2026.jpg";
+import NnamdiPic from "@images/Exec/nnamdi2026.jpeg";
+import RaydenPic from "@images/Exec/rayden2026.jpg";
 import SophiaPic from "@images/Exec/sophia2026.jpeg";
-import SujeePic from "@images/Exec/sujee2026.jpeg";
+import TonfaiPic from "@images/Exec/tonfai2026.jpg";
+import TrevonPic from "@images/Exec/trevon2026.jpg";
 
 const people = [
-  { name: "Mohammed Alamin", role: "President", imageUrl: MoPic, linkedin: "https://www.linkedin.com/in/alaminmo/" },
-  { name: "Anjana Radha", role: "VP of Programming", imageUrl: AnjanaPic, linkedin: "https://www.linkedin.com/in/anjana-radha-a68159215/" },
-  { name: "Sophia Myint", role: "VP of Recruitment", imageUrl: SophiaPic, linkedin: "https://www.linkedin.com/in/sophiamyint/" },
-  { name: "Rohan Badani", role: "VP of External Affairs", imageUrl: RohanPic, linkedin: "https://www.linkedin.com/in/rohan-badani/" },
-  { name: "Olivia Paik", role: "VP of Internal Experience", imageUrl: OliviaPic, linkedin: "https://www.linkedin.com/in/olivia-paik/" },
-  { name: "Romir Mohan", role: "VP of Technology", imageUrl: RomirPic, linkedin: "https://www.linkedin.com/in/romirmohan/" },
-  { name: "Katia Ohmacht", role: "VP of Technology", imageUrl: KatiaPic, linkedin: "https://www.linkedin.com/in/katiaohmacht/" },
-  { name: "Chloe Lu", role: "VP of Marketing", imageUrl: ChloePic, linkedin: "https://www.linkedin.com/in/chloelu05/" },
-  { name: "Shervin Naini", role: "VP of Finance", imageUrl: ShervinPic, linkedin: "https://www.linkedin.com/in/shervin-n/" },
-  { name: "Sujee Rubio", role: "VP of DEI", imageUrl: SujeePic, linkedin: "https://www.linkedin.com/in/sujee-rubio-0a23762a9/" },
-  { name: "Rachel Li", role: "VP of Pledge Experience", imageUrl: RachelPic, linkedin: "https://www.linkedin.com/in/rachelnwk/" },
+  { name: "Anjana Radha", role: "President", imageUrl: AnjanaPic, linkedin: "https://www.linkedin.com/in/anjana-radha-a68159215" },
+  { name: "Rayden Yap", role: "VP of External Affairs", imageUrl: RaydenPic, linkedin: "https://www.linkedin.com/in/raydenyap" },
+  { name: "Max Scharf", role: "VP of Programming", imageUrl: MaxPic, linkedin: "https://www.linkedin.com/in/max-scharf" },
+  { name: "Aarav Jalan", role: "VP of Technology", imageUrl: AaravPic, linkedin: "https://www.linkedin.com/in/aaravjalan" },
+  { name: "Felix Yang", role: "VP of Technology", imageUrl: FelixPic, linkedin: "https://www.linkedin.com/in/felix-yang-03282a272" },
+  { name: "Danah Ansari", role: "VP of Internal Affairs", imageUrl: DanahPic, linkedin: "https://www.linkedin.com/in/danah-ansari" },
+  { name: "Andrew Tieu", role: "VP of Recruitment", imageUrl: AndrewPic, linkedin: "https://www.linkedin.com/in/andrew-tieu-b772a1312" },
+  { name: "Tonfai Nokhong", role: "VP of Marketing", imageUrl: TonfaiPic, linkedin: "https://www.linkedin.com/in/tonfai-nokhong" },
+  { name: "Julia Zhao", role: "VP of Marketing", imageUrl: JuliaPic, linkedin: "https://www.linkedin.com/in/julia-zhao123" },
+  { name: "Trevon Pyles", role: "VP of DEI", imageUrl: TrevonPic, linkedin: "https://www.linkedin.com/in/trevonpyles" },
+  { name: "Sophia Myint", role: "VP of Pledge Experience", imageUrl: SophiaPic, linkedin: "https://www.linkedin.com/in/sophiamyint" },
+  { name: "Marco Hartono", role: "VP of Member Experience", imageUrl: MarcoPic, linkedin: "https://www.linkedin.com/in/marco-hartono" },
+  { name: "Nnamdi Nwosu", role: "VP of Finance", imageUrl: NnamdiPic, linkedin: "https://linkedin.com/in/nnamdi-nwosu1" },
 ];
+
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0] || "")
+    .join("")
+    .toUpperCase();
+}
 
 function Team() {
   const naturalSpring = {
@@ -36,33 +49,43 @@ function Team() {
   };
 
   const renderPerson = (person: any, idx: number, rowIdx: number) => (
-    <motion.li 
+    <motion.li
       key={person.name}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ ...naturalSpring, delay: (rowIdx * 0.1) + (idx * 0.05) }}
-      whileHover={{ 
+      whileHover={{
         y: -4,
-        transition: { type: "spring", stiffness: 300, damping: 25 } 
+        transition: { type: "spring", stiffness: 300, damping: 25 }
       }}
       className="studio-person group"
     >
-      <a 
-        href={person.linkedin} 
-        target="_blank" 
-        rel="noopener noreferrer" 
+      <a
+        href={person.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
         className="block"
       >
         <div className="relative overflow-hidden rounded-3xl bg-slate-200 shadow-md ring-0 ring-blue-500/0 transition-all duration-300 group-hover:shadow-2xl group-hover:ring-4 group-hover:ring-blue-500/50">
-          <img
-            className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="lazy" src={person.imageUrl}
-            alt={person.name}
-          />
+          {person.imageUrl ? (
+            <img
+              className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+              src={person.imageUrl}
+              alt={person.name}
+            />
+          ) : (
+            <div
+              className="flex aspect-[4/5] w-full items-center justify-center bg-gradient-to-br from-blue-700 to-indigo-500 text-4xl font-bold tracking-wide text-white"
+              aria-hidden="true"
+            >
+              {initials(person.name)}
+            </div>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         </div>
-        
+
         <div className="mt-6 text-center">
           <h3 className="studio-hover-title text-lg font-bold leading-7 tracking-tight text-slate-900 transition-colors">
             {person.name}
@@ -80,9 +103,9 @@ function Team() {
       <ArcadeSky phase={1} />
       <PixelWorld scene="forest" />
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        
+
         <div className="mx-auto max-w-2xl text-center mb-20">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -91,7 +114,7 @@ function Team() {
             <span className="bg-gradient-to-r from-blue-700 to-indigo-500 bg-clip-text text-transparent">Leadership</span>
           </motion.h2>
           <p className="mt-6 text-lg leading-8 text-slate-600">
-            Our leadership team supports an inclusive, 
+            Our leadership team supports an inclusive,
             supportive experience for all members.
           </p>
         </div>
